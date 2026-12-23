@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meenu's Clothing — Contemporary Dress Collection</title>
+  <meta name="description" content="Shop Meenu's Clothing — curated dresses, sarees, kurtis, co-ord sets, and partywear designed for effortless elegance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-track">
+      <span>✨ Free Express Shipping on orders above ₹1,499</span>
+      <span class="dot">•</span>
+      <span>Use code <strong>MEENU10</strong> for 10% off your first order</span>
+      <span class="dot">•</span>
+      <span>Easy 7-day returns &amp; exchanges</span>
+      <span class="dot">•</span>
+      <span>✨ Free Express Shipping on orders above ₹1,499</span>
+      <span class="dot">•</span>
+      <span>Use code <strong>MEENU10</strong> for 10% off your first order</span>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a href="#" class="brand" aria-label="Meenu's Clothing Home">
+        <span class="brand-name">Meenu's</span>
+        <span class="brand-sub">CLOTHING</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#catalog" class="nav-link active" data-category="all">Shop All</a>
+        <a href="#catalog" class="nav-link" data-category="Dresses">Dresses</a>
+        <a href="#catalog" class="nav-link" data-category="Ethnic">Ethnic Wear</a>
+        <a href="#catalog" class="nav-link" data-category="Sarees">Sarees</a>
+        <a href="#catalog" class="nav-link" data-category="Co-ords">Co-ords</a>
+        <a href="#catalog" class="nav-link" data-category="Partywear">Partywear</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <button class="icon-btn badge-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+
+        <button class="icon-btn badge-btn cart-trigger" id="cartBtn" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar Dropdown -->
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="container search-panel-inner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search dresses, sarees, anarkalis, floral, silk..." autocomplete="off" />
+        <button class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>Clear</button>
+        <button class="icon-btn" id="searchCloseBtn" aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-overlay" id="mobileMenuOverlay" hidden></div>
+  <aside class="side-drawer left-drawer" id="mobileMenuDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="brand">
+        <span class="brand-name">Meenu's</span>
+        <span class="brand-sub">CLOTHING</span>
+      </div>
+      <button class="icon-btn" id="mobileMenuCloseBtn" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-list">
+      <a href="#catalog" class="mobile-nav-link" data-category="all">Shop All</a>
+      <a href="#catalog" class="mobile-nav-link" data-category="Dresses">Dresses</a>
+      <a href="#catalog" class="mobile-nav-link" data-category="Ethnic">Ethnic Wear</a>
+      <a href="#catalog" class="mobile-nav-link" data-category="Sarees">Sarees</a>
+      <a href="#catalog" class="mobile-nav-link" data-category="Co-ords">Co-ord Sets</a>
+      <a href="#catalog" class="mobile-nav-link" data-category="Partywear">Partywear</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <p>Free shipping on orders above ₹1,499</p>
+      <p class="muted">Use <strong>MEENU10</strong> for 10% off</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">NEW SEASON COLLECTION · 2026</span>
+          <h1>Timeless Dresses, <em>Effortless</em> Style</h1>
+          <p class="hero-subtitle">
+            Discover curated maxi dresses, hand-finished ethnic wear, festive sarees, and modern co-ords crafted for every occasion.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">Shop New Arrivals</a>
+            <a href="#deals" class="btn btn-outline">View Festive Deals</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>500+</strong>
+              <span>Curated Styles</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>4.9★</strong>
+              <span>Happy Shoppers</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>7-Day</strong>
+              <span>Easy Returns</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card hero-card-main">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85" alt="Meenu's Clothing featured rose satin evening dress" loading="eager" />
+            <div class="floating-tag">
+              <span class="tag-label">Trending Now</span>
+              <strong>Rose Silk Midi · ₹2,499</strong>
+            </div>
+          </div>
+          <div class="hero-image-card hero-card-secondary">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=85" alt="Festive ethnic saree collection" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Stories Row (like shopping apps) -->
+    <section class="categories-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Shop by Category</h2>
+          <a href="#catalog" class="text-link" id="viewAllCategories">View all →</a>
+        </div>
+        <div class="category-stories" id="categoryStories">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Flash Deal Banner -->
+    <section class="promo-banner-section" id="deals">
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-text">
+            <span class="promo-pill">LIMITED TIME OFFER</span>
+            <h2>Festive Season Sale — Up to 40% Off</h2>
+            <p>Elevate your wardrobe with handcrafted silks, airy cottons, and evening silhouettes. Use code <strong>MEENU10</strong> for an extra 10% off at checkout.</p>
+            <div class="promo-actions">
+              <button class="btn btn-light" id="shopSaleBtn">Shop Sale Picks</button>
+              <div class="countdown" aria-label="Sale countdown">
+                <div class="time-box"><span id="cdHours">08</span><small>HRS</small></div>
+                <span>:</span>
+                <div class="time-box"><span id="cdMins">42</span><small>MIN</small></div>
+                <span>:</span>
+                <div class="time-box"><span id="cdSecs">19</span><small>SEC</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="promo-visual">
+            <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85" alt="Festive partywear collection" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Product Catalog -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 id="catalogTitle">All Collections</h2>
+            <p class="muted" id="catalogCount">Showing 12 products</p>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="sort-wrap">
+              <label for="sortSelect" class="sr-only">Sort products</label>
+              <select id="sortSelect" class="select-input">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+                <option value="discount">Biggest Discount</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="Dresses">Dresses</button>
+          <button class="chip" data-filter="Ethnic">Ethnic</button>
+          <button class="chip" data-filter="Sarees">Sarees</button>
+          <button class="chip" data-filter="Co-ords">Co-ords</button>
+          <button class="chip" data-filter="Partywear">Partywear</button>
+          <button class="chip" data-filter="sale">On Sale</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-icon">👗</p>
+          <h3>No dresses matched your search</h3>
+          <p class="muted">Try clearing your filters or searching for another style.</p>
+          <button class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Perks Strip -->
+    <section class="perks-section">
+      <div class="container perks-grid">
+        <div class="perk-card">
+          <div class="perk-icon">🚚</div>
+          <h4>Free Express Delivery</h4>
+          <p>Complimentary shipping across India on orders above ₹1,499.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">✨</div>
+          <h4>Boutique Quality</h4>
+          <p>Breathable, premium fabrics selected and tailored with care.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">🔄</div>
+          <h4>7-Day Easy Exchange</h4>
+          <p>Hassle-free size exchanges and instant return pickups.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">🔒</div>
+          <h4>Secure Payments</h4>
+          <p>UPI, Credit/Debit Cards, Net Banking &amp; Cash on Delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+      <div class="container newsletter-card">
+        <div>
+          <h2>Join the Meenu's Club</h2>
+          <p class="muted">Get early access to festive drops, styling tips, and exclusive member discounts.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-name">Meenu's</span>
+          <span class="brand-sub">CLOTHING</span>
+        </div>
+        <p class="muted">Modern Indian &amp; contemporary women's fashion crafted to make every day feel like an occasion.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#catalog" data-footer-cat="Dresses">Dresses</a></li>
+          <li><a href="#catalog" data-footer-cat="Ethnic">Ethnic Wear</a></li>
+          <li><a href="#catalog" data-footer-cat="Sarees">Sarees</a></li>
+          <li><a href="#catalog" data-footer-cat="Co-ords">Co-ord Sets</a></li>
+          <li><a href="#catalog" data-footer-cat="Partywear">Partywear</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#catalog">Size Guide</a></li>
+          <li><a href="#catalog">Shipping &amp; Delivery</a></li>
+          <li><a href="#catalog">Returns &amp; Exchanges</a></li>
+          <li><a href="#catalog">Track Your Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>care@meenusclothing.com</li>
+          <li>+91 98765 43210</li>
+          <li>Mon – Sat, 10 AM – 7 PM IST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Meenu's Clothing. All rights reserved.</p>
+      <p class="muted">Designed for effortless shopping.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom App Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Quick app navigation">
+    <a href="#" class="bottom-nav-item active" id="bnHome">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#catalog" class="bottom-nav-item" id="bnShop">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Shop</span>
+    </a>
+    <button class="bottom-nav-item" id="bnSearch">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="bottom-nav-item" id="bnWishlist">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Saved</span>
+    </button>
+    <button class="bottom-nav-item" id="bnBag">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Bag</span>
+      <span class="bn-dot" id="bnCartBadge" hidden>0</span>
+    </button>
+  </nav>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-overlay" id="productModalOverlay" hidden>
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button class="modal-close icon-btn" id="modalCloseBtn" aria-label="Close product view">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-image-wrap">
+          <img id="modalProductImg" src="" alt="" />
+        </div>
+        <div class="modal-details">
+          <span class="modal-category" id="modalProductCategory"></span>
+          <h2 id="modalProductTitle"></h2>
+          <div class="modal-rating" id="modalProductRating"></div>
+          <div class="modal-price-row">
+            <span class="price-current" id="modalProductPrice"></span>
+            <span class="price-old" id="modalProductOldPrice"></span>
+            <span class="discount-tag" id="modalProductDiscount"></span>
+          </div>
+          <p class="modal-desc" id="modalProductDesc"></p>
+
+          <div class="selector-group">
+            <label>Color: <strong id="selectedColorName"></strong></label>
+            <div class="color-options" id="modalColorOptions"></div>
+          </div>
+
+          <div class="selector-group">
+            <div class="selector-head">
+              <label>Select Size</label>
+              <span class="size-hint">Model is 5'7" wearing S</span>
+            </div>
+            <div class="size-options" id="modalSizeOptions"></div>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-primary btn-full" id="modalAddToBagBtn">Add to Bag</button>
+            <button class="btn btn-outline icon-only-btn" id="modalWishlistBtn" aria-label="Toggle wishlist">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+          <p class="delivery-note">✓ Free delivery on orders over ₹1,499 · Ships within 24 hrs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-overlay" id="cartOverlay" hidden></div>
+  <aside class="side-drawer right-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h3>Your Bag <span class="muted" id="cartHeaderCount">(0)</span></h3>
+      <button class="icon-btn" id="cartCloseBtn" aria-label="Close bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="shipping-progress" id="shippingProgress">
+      <p id="shippingProgressText">Add ₹1,499 more for <strong>Free Shipping</strong></p>
+      <div class="progress-bar"><div class="progress-fill" id="shippingProgressFill"></div></div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="drawer-footer" id="cartFooter" hidden>
+      <div class="promo-code-row">
+        <input type="text" id="promoCodeInput" placeholder="Promo code (MEENU10)" />
+        <button class="btn btn-outline btn-sm" id="applyPromoBtn">Apply</button>
+      </div>
+      <p class="promo-feedback" id="promoFeedback" hidden></p>
+
+      <div class="summary-rows">
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="summary-row" id="discountRow" hidden><span>Discount (MEENU10)</span><span class="text-success" id="cartDiscount">-₹0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="cartShipping">₹99</span></div>
+        <div class="summary-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <div class="drawer-overlay" id="wishlistOverlay" hidden></div>
+  <aside class="side-drawer right-drawer" id="wishlistDrawer" aria-hidden="true" aria-label="Wishlist">
+    <div class="drawer-header">
+      <h3>Saved Items <span class="muted" id="wishlistHeaderCount">(0)</span></h3>
+      <button class="icon-btn" id="wishlistCloseBtn" aria-label="Close wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
